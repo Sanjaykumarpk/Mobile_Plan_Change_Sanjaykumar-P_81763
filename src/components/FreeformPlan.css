@@ -1,0 +1,112 @@
+/* FreeformPlan.css — polished Freeform Plan UI */
+
+.ffp-container {
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(180deg,#ffffff,#fbfbff);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 12px 36px rgba(12,20,50,0.04);
+  border: 1px solid rgba(15,23,42,0.03);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Header */
+.ffp-header { margin-bottom: 14px; }
+.ffp-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #24174a;
+}
+.ffp-sub {
+  margin: 6px 0 0 0;
+  color: #626276;
+  font-size: 0.95rem;
+}
+
+/* Form layout */
+.ffp-form { display: flex; flex-direction: column; gap: 12px; }
+.ffp-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+/* Field */
+.ffp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ffp-label {
+  font-weight: 700;
+  color: #4a3879;
+  font-size: 0.92rem;
+}
+.ffp-input {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e8ecf8;
+  background: #fbfbff;
+  font-size: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+  transition: border-color .12s ease, box-shadow .12s ease, transform .08s ease;
+}
+.ffp-input:focus {
+  outline: none;
+  border-color: rgba(108,99,255,0.35);
+  box-shadow: 0 6px 20px rgba(108,99,255,0.08);
+  transform: translateY(-2px);
+}
+
+/* Summary row */
+.ffp-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f3f8;
+}
+.ffp-quote {
+  display: flex;
+  flex-direction: column;
+}
+.ffp-quote-label { color: #6b7280; font-weight: 700; font-size: 0.9rem; }
+.ffp-quote-value { font-weight: 900; color: #0f6b2a; font-size: 1.3rem; margin-top: 6px; }
+
+/* actions */
+.ffp-actions { display: flex; gap: 10px; align-items: center; }
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+  font-size: 0.95rem;
+}
+
+/* Primary CTA */
+.ffp-primary {
+  background: linear-gradient(90deg,#6c63ff,#8b5cf6);
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(108,99,255,0.12);
+}
+.ffp-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(108,99,255,0.16); }
+
+/* Reset button */
+.ffp-reset {
+  background: transparent;
+  color: #5b5f6b;
+  border: 1px solid #eef2ff;
+}
+
+/* small screens */
+@media (max-width: 980px) {
+  .ffp-row { grid-template-columns: 1fr; }
+  .ffp-summary { flex-direction: column; align-items: stretch; gap: 10px; }
+  .ffp-actions { justify-content: flex-end; }
+}

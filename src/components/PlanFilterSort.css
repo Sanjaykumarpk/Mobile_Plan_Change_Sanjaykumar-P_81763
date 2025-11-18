@@ -1,0 +1,329 @@
+/* PlanFilterSort.css - modern, compact filter + results UI */
+
+/* Root */
+.pfs-root {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Filter bar container */
+.pfs-bar {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+/* Input group (left side) */
+.pfs-inputs {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Individual field */
+.pfs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+}
+
+/* Label */
+.pfs-label {
+  font-size: 0.85rem;
+  color: #4b4f5a;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* smaller labels (Sort by / Order) */
+.pfs-label.small {
+  font-size: 0.78rem;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* Input wrapper */
+.pfs-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 6px 14px rgba(45, 50, 90, 0.03);
+}
+
+/* Prefix (₹ / icon) */
+.pfs-prefix {
+  font-weight: 700;
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-left: 2px;
+}
+
+/* Input */
+.pfs-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.95rem;
+  padding: 8px 6px;
+  width: 100%;
+  color: #242424;
+}
+
+/* Controls (right side): sort + buttons */
+.pfs-controls {
+  display: flex;
+  align-items: center;
+  gap: 35px; /* ✅ Increased spacing between selects and buttons */
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 320px;
+}
+
+/* Sort section */
+.pfs-selects {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: transparent;
+  padding: 6px;
+  border-radius: 10px;
+}
+
+/* Select dropdowns */
+.pfs-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(90deg, #ffffff, #fbfbff);
+  border: 1px solid #e6e9ef;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  box-shadow: 0 6px 14px rgba(45, 50, 90, 0.03);
+  min-width: 120px;
+  font-weight: 500;
+}
+
+/* Action buttons container */
+.pfs-actions {
+  display: flex;
+  gap: 14px; /* ✅ Added breathing space between Reset and Apply */
+  align-items: center;
+  margin-left: 8px; /* ✅ Small offset from Sort section */
+}
+
+/* Button base */
+.pfs-btn {
+  border: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pfs-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Primary (Apply) button */
+.pfs-btn-primary {
+  background: linear-gradient(90deg, #6c63ff, #8b5cf6);
+  color: white;
+  box-shadow: 0 10px 30px rgba(108, 99, 255, 0.12);
+}
+.pfs-btn-primary:hover {
+  box-shadow: 0 12px 36px rgba(108, 99, 255, 0.25);
+}
+
+/* Secondary (Reset) button */
+.pfs-btn-ghost {
+  background: transparent;
+  color: #5b5f6b;
+  border: 1px solid #e6e9ef;
+}
+.pfs-btn-ghost:hover {
+  background: #f5f7fa;
+}
+
+/* Result list */
+.pfs-results {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Empty state */
+.pfs-empty {
+  padding: 18px;
+  color: #ef4444;
+  font-weight: 600;
+  background: #fff7f7;
+  border-radius: 8px;
+  border: 1px solid #fde2e2;
+  text-align: center;
+}
+
+/* Plan card */
+.pfs-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px 24px;
+  box-shadow: 0 12px 36px rgba(25, 25, 45, 0.04);
+  border: 1px solid rgba(220, 220, 235, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pfs-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(12, 20, 50, 0.08);
+}
+
+/* Card header */
+.pfs-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* Plan name + category */
+.pfs-name {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #5b3db8;
+}
+.pfs-category {
+  margin-top: 6px;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* Price + compare area */
+.pfs-right {
+  text-align: right;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pfs-price {
+  font-weight: 900;
+  color: #3b2b8f;
+  font-size: 1.05rem;
+}
+.pfs-compare {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+  color: #7d56e0;
+  cursor: pointer;
+}
+.pfs-compare input {
+  width: 16px;
+  height: 16px;
+}
+
+/* Plan meta */
+.pfs-meta {
+  color: #33313b;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pfs-desc {
+  color: #525463;
+  font-size: 0.96rem;
+}
+
+/* Footer area */
+.pfs-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.pfs-offer {
+  color: #6b3ed6;
+  font-weight: 700;
+}
+.pfs-footer-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Add to Cart button */
+.pfs-add {
+  background: linear-gradient(90deg, #6c63ff, #8b5cf6);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(108, 99, 255, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pfs-add:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 34px rgba(108, 99, 255, 0.18);
+}
+
+/* Responsive adjustments */
+@media (max-width: 980px) {
+  .pfs-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 14px;
+  }
+
+  .pfs-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .pfs-inputs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .pfs-field {
+    min-width: 140px;
+  }
+
+  .pfs-selects {
+    gap: 10px;
+  }
+
+  .pfs-select {
+    min-width: 100px;
+  }
+
+  .pfs-actions {
+    margin-left: 0;
+  }
+
+  .pfs-card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+}

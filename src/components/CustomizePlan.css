@@ -1,0 +1,207 @@
+/* CustomizePlan.css - attractive customize plan UI */
+
+/* Root container (centers within parent .main-content/.customize-container) */
+.cp-container {
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #ffffff, #fbfbff);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 12px 36px rgba(12,20,50,0.04);
+  border: 1px solid rgba(15,23,42,0.03);
+}
+
+/* Header */
+.cp-header {
+  margin-bottom: 18px;
+  text-align: left;
+}
+.cp-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #24174a;
+}
+.cp-sub {
+  margin: 6px 0 0 0;
+  color: #616174;
+  font-size: 0.95rem;
+}
+
+/* Sections */
+.cp-section {
+  margin-top: 18px;
+}
+.cp-section-title {
+  margin: 0 0 12px 0;
+  font-size: 1.02rem;
+  color: #3a2d78;
+  font-weight: 700;
+}
+
+/* Base plan grid (cards) */
+.cp-base-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+/* Single base plan card (button for keyboard a11y) */
+.cp-plan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #eef0f8;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(45,50,90,0.03);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .12s ease;
+}
+.cp-plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(12,20,50,0.06);
+  border-color: rgba(124, 86, 235, 0.15);
+}
+.cp-plan-card.selected {
+  border-color: rgba(109, 86, 255, 0.22);
+  box-shadow: 0 14px 40px rgba(108,99,255,0.08);
+  background: linear-gradient(90deg, rgba(245,243,255,1), #ffffff);
+}
+
+/* Plan head */
+.cp-plan-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.cp-plan-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #5b3db8;
+}
+.cp-plan-price {
+  font-weight: 900;
+  color: #34248a;
+  font-size: 1.02rem;
+}
+
+/* meta & stats */
+.cp-plan-meta { margin-top: 8px; color: #44415a; font-size: 0.95rem; line-height: 1.4; }
+.cp-plan-stats { color: #5a4f7a; font-size: 0.92rem; margin-top: 6px; }
+
+/* Addon grid */
+.cp-addon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Addon card (label so clicking toggles checkbox) */
+.cp-addon-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #eef0f7;
+  box-shadow: 0 6px 18px rgba(12,20,40,0.03);
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+}
+.cp-addon-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(12,20,40,0.05);
+}
+.cp-addon-card.checked {
+  border-color: rgba(109,86,255,0.2);
+  background: linear-gradient(180deg, #fbf9ff, #ffffff);
+}
+
+/* hidden default checkbox visual — we style our own */
+.cp-addon-checkbox {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #6c63ff;
+}
+
+/* Addon body */
+.cp-addon-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.cp-addon-name {
+  font-weight: 700;
+  color: #32256f;
+}
+.cp-addon-desc {
+  font-size: 0.9rem;
+  color: #5a5670;
+  margin-top: 4px;
+}
+
+/* addon price */
+.cp-addon-price {
+  font-weight: 800;
+  color: #3b2b8f;
+  min-width: 64px;
+  text-align: right;
+}
+
+/* Footer - estimated price + actions */
+.cp-footer {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #f0f1f6;
+}
+
+/* estimated price block */
+.cp-estimated {
+  display: flex;
+  flex-direction: column;
+}
+.cp-est-label { font-size: 0.9rem; color: #6b7280; font-weight: 700; }
+.cp-est-value { font-size: 1.25rem; font-weight: 900; color: #0f6b2a; margin-top: 6px; }
+
+/* action buttons */
+.cp-actions { display: flex; gap: 12px; align-items: center; }
+.btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  border: none;
+}
+.cp-save {
+  background: linear-gradient(90deg,#6c63ff,#8b5cf6);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(108,99,255,0.12);
+}
+.cp-save[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.cp-reset {
+  background: transparent;
+  color: #5b5f6b;
+  border: 1px solid #e8eaf6;
+}
+
+/* Responsive tweaks */
+@media (max-width: 980px) {
+  .cp-footer { flex-direction: column; align-items: stretch; gap: 12px; }
+  .cp-actions { justify-content: flex-end; }
+}

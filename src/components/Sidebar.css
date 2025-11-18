@@ -1,0 +1,87 @@
+/* Sidebar.css - scrollable, header-safe sidebar */
+:root { --sidebar-width: 320px; --accent: #6c63ff; }
+
+/* main sidebar element (positioned by inline left style in JSX) */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0; /* toggled via inline style in Sidebar.jsx */
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: linear-gradient(180deg,#6c63ff 0%, #8b5cf6 100%);
+  color: #fff;
+  box-shadow: 2px 0 14px rgba(30,41,59,0.08);
+  z-index: 70;
+  transition: left 0.28s ease;
+  overflow: hidden; /* inner area will scroll */
+  display: flex;
+  flex-direction: column;
+}
+
+/* inner scrollable container - ensures the whole sidebar scrolls nicely */
+.sidebar-inner {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 20px 18px 22px 18px;
+  overflow-y: auto;
+  /* ensure top content stays visible below header (if header overlays) */
+  padding-top: 76px; /* reserve space so "Welcome..." won't be hidden under a fixed header */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* small top area */
+.sidebar-top { text-align: center; margin-bottom: 8px; }
+.avatar {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.14);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:1.6rem; color:#fff;
+}
+.sidebar-name {
+  margin: 0; font-size: 1.02rem; font-weight:700; color:#fff;
+  text-overflow: ellipsis; overflow:hidden; white-space:nowrap;
+}
+.sidebar-email { margin:6px 0 0 0; color: rgba(255,255,255,0.9); font-size:0.85rem; }
+
+/* small control */
+.sidebar-controls { margin: 12px 0; text-align:center; }
+.btn-primary {
+  background: linear-gradient(90deg,var(--accent), #8b5cf6);
+  padding:10px 14px; border-radius:10px; border:none; color:#fff; cursor:pointer; font-weight:700;
+  box-shadow: 0 6px 18px rgba(108,99,255,0.12);
+}
+
+/* Menu */
+.menu-title { margin-top:12px; margin-bottom:8px; font-weight:800; color:rgba(255,255,255,0.92); }
+.menu-list { display:flex; flex-direction:column; gap:6px; margin-bottom:18px; }
+.menu-item {
+  padding:12px 14px; border-radius:10px;
+  cursor:pointer; color: rgba(255,255,255,0.95);
+  transition: all .16s ease;
+  display:flex; align-items:center; gap:10px; font-weight:700;
+}
+.menu-item:hover { transform: translateX(6px); background: rgba(255,255,255,0.04); }
+.menu-item.active { background: rgba(255,255,255,0.12); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+/* preferences */
+.pref-block { margin-top: 8px; padding: 10px 6px; border-radius:8px; background: rgba(255,255,255,0.02); }
+.pref-title { font-weight:800; margin-bottom:8px; color: rgba(255,255,255,0.95); }
+.pref-row { display:flex; gap:8px; align-items:center; margin-bottom:6px; color:#fff; font-weight:600; }
+
+/* footer contact */
+.sidebar-footer { margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.9); font-size: 0.9rem; }
+.contact-small { margin-top:6px; color: rgba(255,255,255,0.95); }
+
+/* style scrollbar (webkit) */
+.sidebar-inner::-webkit-scrollbar { width: 8px; }
+.sidebar-inner::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 6px; }
+
+/* responsive: shrink sidebar on narrow screens */
+@media (max-width: 880px) {
+  .sidebar { width: 240px; }
+  :root { --sidebar-width: 240px; }
+  .sidebar-inner { padding-top: 68px; }
+}
